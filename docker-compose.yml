@@ -1,0 +1,13 @@
+# Build the bookworm default and tag it stevenrbrandt/mpi-base.
+#
+#   docker compose build
+#
+# The Dockerfile's BASE_IMAGE default is python:3.14-slim-bookworm, so this
+# is that image. trixie and bookworm-arm64 stay docker build --build-arg
+# commands; see the README.
+services:
+  mpi-base:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stevenrbrandt/mpi-base

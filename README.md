@@ -237,10 +237,14 @@ The OpenMPI equivalent would be `--mca plm_rsh_agent`; it is not wired up.
 ## Building the image itself
 
 ```bash
-docker build -t mpi-base:bookworm .
+docker compose build
 docker build -t mpi-base:trixie --build-arg BASE_IMAGE=python:3.14-slim-trixie .
 docker build --platform linux/arm64 -t mpi-base:bookworm-arm64 .
 ```
+
+`docker compose build` tags the bookworm default `stevenrbrandt/mpi-base`.
+The other two commands are the variant bases. A plain bookworm build without
+Compose is `docker build -t mpi-base:bookworm .`.
 
 The build asserts its own behavior: both prefixes resolve, a 2-rank job runs
 through each, `unslurm.py` expands compound nodelists, `singssh` drops
